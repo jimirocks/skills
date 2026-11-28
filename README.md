@@ -1,51 +1,56 @@
 # Skills
 
+[![skills.sh](https://skills.sh/b/jimirocks/skills)](https://skills.sh/jimirocks/skills)
+
 A small collection of agent skills I use and share. Each skill is a directory
-with `SKILL.md`, so it works with OpenCode, Claude Code, Codex, Cursor and
-other agents that support the Agent Skills format.
+with `SKILL.md` and follows the Agent Skills format, so it works with OpenCode,
+Claude Code, Codex, Cursor and other agents.
 
-Sbírka skillů pro agentní nástroje. Každý skill je adresář s `SKILL.md`.
+## Skills
 
-## Co tu je
-
-| Skill | Co dělá |
+| Skill | What it does |
 |---|---|
-| [`czech-style`](skills/czech-style/) | Český text, který zní česky a ne jako překlad. Odstraňuje kalky, anglický slovosled a překladové obraty. |
+| [`czech-style`](skills/czech-style/) | Czech prose that sounds native, not translated. Removes calques, English word order and translation-like phrasing. |
 
-## Instalace
+## Install
 
-### Jakýkoli podporovaný agent
+### Any supported agent
 
 ```bash
 npx skills add jimirocks/skills
 ```
 
-### OpenCode jako další zdroj
+### OpenCode as an extra source
 
-Naklonuj repo a přidej cestu k `skills/` do `opencode.json`:
+```bash
+git clone https://github.com/jimirocks/skills.git ~/src/jimi-skills
+```
+
+Then add the `skills/` directory to `opencode.json`:
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["~/cesta/skills/skills"]
+  "skills": ["~/src/jimi-skills/skills"]
 }
 ```
 
-### Jeden skill ručně
+### Single skill
 
 ```bash
 cp -r skills/czech-style .opencode/skills/   # OpenCode
 cp -r skills/czech-style .claude/skills/     # Claude Code
 ```
 
-## Struktura
+## Layout
 
 ```
 skills/<skill-id>/SKILL.md
 ```
 
-ID skillu je název adresáře. Reference a skripty patří vedle `SKILL.md`.
+The directory name is the skill ID. References and scripts live next to
+`SKILL.md`.
 
-## Licence
+## License
 
-MIT. Viz [LICENSE](LICENSE) a [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
