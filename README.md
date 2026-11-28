@@ -1,6 +1,6 @@
 # Skills
 
-[![skills.sh](https://skills.sh/b/jimirocks/skills)](https://skills.sh/jimirocks/skills)
+[![skills.sh](https://img.shields.io/badge/skills.sh-jimirocks%2Fskills-000000)](https://skills.sh/jimirocks/skills)
 
 A small collection of agent skills I use and share. Each skill is a directory
 with `SKILL.md` and follows the Agent Skills format, so it works with OpenCode,
