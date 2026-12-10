@@ -82,8 +82,10 @@ stay empty. Offer to map a team they know closely instead — their choice, not 
 6. **Summary for approval**, then — only after consent — write the report file
    (`references/report-template.md`). If Python is available, validate it:
    `python3 <skill-dir>/scripts/check_report.py <report>` and fix findings.
-7. **End ceremonially, once.** "Assessment complete ✅" + the five numbers on one line
-   ("You: X/8 · furthest: Y/8 · starting out: Z/8 · system: S/4 · activity: A/5") +
+7. **End ceremonially, once.** Say "Assessment complete ✅" **in the person's language**
+   (Czech: "Vyhodnocení je hotové ✅") + the five numbers on one line, labels localized
+   ("You: X/8 · furthest: Y/8 · starting out: Z/8 · system: S/4 · activity: A/5";
+   Czech: "Ty: X/8 · nejdál: Y/8 · na začátku: Z/8 · systém: S/4 · aktivita: A/5") +
    the report path. Then offer nothing and ask nothing. Plan mode only if they ask.
 
 ## Files

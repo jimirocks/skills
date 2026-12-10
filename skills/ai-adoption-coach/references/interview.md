@@ -61,10 +61,18 @@ One approval, at the end:
 > **"Does this fit? Anything to move or adjust?"**
 
 Adjust what they want, ask once more if numbers changed. After consent: write the
-report, run the checker, then end with a single ceremonial message:
+report, run the checker, then end with a single ceremonial message. Speak it in the
+person's language — the phrase and the number labels localize; only the report file
+keeps English structural keys. English:
 
 > **Assessment complete ✅**
 > You: X/8 · furthest: Y/8 · starting out: Z/8 · system: S/4 · activity: A/5
+> Report: `ai-adoption-report.md`
+
+Czech:
+
+> **Vyhodnocení je hotové ✅**
+> Ty: X/8 · nejdál: Y/8 · na začátku: Z/8 · systém: S/4 · aktivita: A/5
 > Report: `ai-adoption-report.md`
 
 Then stop. Offer nothing, ask nothing. The plan belongs to a separate request —
