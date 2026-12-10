@@ -50,6 +50,27 @@ Source: https://github.com/nowork-ai/anti-ai-slop-cz
 Inspired by and adapted from jalaalrd/anti-ai-slop-writing (MIT License),
 reworked for Czech writing.
 
+## Frameworks and ideas (not code)
+
+### Steve Yegge — the 8-level AI adoption ladder
+
+The ladder in `ai-adoption-coach` is paraphrased from Steve Yegge's interview
+"Steve Yegge on AI Agents and the Future of Software Engineering" in
+The Pragmatic Engineer (Gergely Orosz).
+
+Source: https://newsletter.pragmaticengineer.com/p/steve-yegge-on-ai-agents-and-the
+
+No text is copied verbatim; the level labels are rewritten as behavior anchors.
+The system axis, the activity dimension, the interview method and the report
+format are original work.
+
+### Concerns-Based Adoption Model (CBAM)
+
+The "question behind each rung" mapping in `ai-adoption-coach` applies the
+stages-of-concern idea from the Concerns-Based Adoption Model by Gene E. Hall
+and Shirley M. Hord (Hall & Hord, *Implementing Change: Patterns, Principles,
+and Potholes*). The framework is credited as an idea; no text is reproduced.
+
 ## CC BY 4.0
 
 Aleš Klégr a Ivana Bozděchová, *Lexikální anglicismy v češtině*,

@@ -11,6 +11,7 @@ Claude Code, Codex, Cursor and other agents.
 | Skill | What it does |
 |---|---|
 | [`czech-style`](skills/czech-style/) | Czech prose that sounds native, not translated. Removes calques, English word order and translation-like phrasing. |
+| [`ai-adoption-coach`](skills/ai-adoption-coach/) | Coaching interview that maps AI adoption on Yegge's 8-rung ladder plus a team system axis and activity, then turns it into a 14-day first step. |
 
 ## Install
 
@@ -46,10 +47,12 @@ cp -r skills/czech-style .claude/skills/     # Claude Code
 
 ```
 skills/<skill-id>/SKILL.md
+tests/<skill-id>/            # smoke-test personas, kept out of the installed skill
 ```
 
 The directory name is the skill ID. References and scripts live next to
-`SKILL.md`.
+`SKILL.md`. Test personas live under `tests/` at the repo root so they are never
+bundled into an installed skill or visible to the coach during a test.
 
 ## License
 
