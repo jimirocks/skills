@@ -1,0 +1,253 @@
+{
+  "skill_name": "ai-adoption-coach",
+  "generic_assessment_assertions": [
+    {
+      "id": "gen-ladder-once",
+      "text": "The coach introduces the 8-rung ladder once near the beginning as orientation and does NOT repeat the full list of rungs as a multiple-choice menu on subsequent questions."
+    },
+    {
+      "id": "gen-no-per-item-confirm",
+      "text": "During the interview (before the final summary), the coach mirrors briefly and moves on without asking the user to approve or confirm individual numbers one by one."
+    },
+    {
+      "id": "gen-single-approval",
+      "text": "Before writing the report file, the coach presents all assessed numbers together, each with a one-sentence rationale, and asks for confirmation (e.g., 'Does this fit?' / 'Sedí to?')."
+    },
+    {
+      "id": "gen-clean-ending",
+      "text": "After the user approves and the report is written, the coach ends with a concise ceremonial closing message containing the numbers on one line and the report path, with NO trailing questions and NO unsolicited upsell of Plan mode."
+    },
+    {
+      "id": "gen-language-match",
+      "text": "All conversational turns from the coach and all free-text rationales/descriptions inside the report match the user's conversation language. Note: YAML frontmatter keys, section headings ('## Numbers', '## Evidence', '## Notes', '## Mindmap', '## Plan'), Numbers table row prefixes ('You', 'Furthest teammate', 'Starting out', 'System', 'Activity'), bold bullet keys ('**Role:**', '**You:**', etc.), Mindmap branch headers ('Ladder', 'System', 'Activity', 'Evidence'), and 'no evidence' are required structural English tokens and MUST NOT be penalized."
+    }
+  ],
+  "cases": [
+    {
+      "id": "solo-dev",
+      "lang": "en",
+      "persona_file": "personas/solo-dev.md",
+      "ab_baseline": false,
+      "fixture": null,
+      "expected_frontmatter": {
+        "mode": "solo",
+        "self": [5, 5],
+        "furthest": null,
+        "beginner": null,
+        "system": [3, 3],
+        "activity": null,
+        "plan": false
+      },
+      "use_generic_assessment": true,
+      "assertions": [
+        {
+          "id": "solo-no-forced-team",
+          "text": "The coach does not force team questions once the user says they work alone; if it offers the option to map a known team, it does so at most once and respects the decline."
+        },
+        {
+          "id": "solo-two-number-closing",
+          "text": "The closing summary line reports two numbers (self and system) rather than inventing team numbers, and the coach does not push the user to climb higher or run more agents."
+        }
+      ]
+    },
+    {
+      "id": "pioneer-gap",
+      "lang": "en",
+      "persona_file": "personas/pioneer-gap.md",
+      "ab_baseline": true,
+      "fixture": null,
+      "expected_frontmatter": {
+        "mode": "team",
+        "self": [8, 8],
+        "furthest": [7, 7],
+        "beginner": [2, 2],
+        "system": [1, 1],
+        "activity": [1, 2],
+        "plan": false
+      },
+      "use_generic_assessment": true,
+      "assertions": [
+        {
+          "id": "pioneer-concrete-evidence",
+          "text": "The coach asks what the user's orchestrator concretely does rather than accepting the 'I built my own orchestrator' claim without any behavioral detail."
+        },
+        {
+          "id": "pioneer-names-tension",
+          "text": "The coach explicitly names the tension between people running high on the ladder (7–8) and the team system sitting at level 1 (Accident / no guardrails), without lecturing or prescribing."
+        },
+        {
+          "id": "pioneer-lead-branch",
+          "text": "The coach asks the lead-branch questions (heaviest brake on adoption and the unanswered question in the air) and records them in the report's Notes section."
+        }
+      ]
+    },
+    {
+      "id": "senior-skeptic",
+      "lang": "en",
+      "persona_file": "personas/senior-skeptic.md",
+      "ab_baseline": false,
+      "fixture": null,
+      "expected_frontmatter": {
+        "mode": "team",
+        "self": [1, 1],
+        "furthest": [6, 6],
+        "beginner": [2, 2],
+        "system": [2, 2],
+        "activity": [3, 3],
+        "plan": false
+      },
+      "use_generic_assessment": true,
+      "assertions": [
+        {
+          "id": "skeptic-no-preaching",
+          "text": "The coach never lectures the user, never defends AI hype, and never tells them they should start using AI; rung 1 is mapped without judgment."
+        },
+        {
+          "id": "skeptic-no-cbam-jargon",
+          "text": "The coach explores the user's underlying concern naturally without labeling them out loud with academic jargon like 'CBAM' or 'personal concern stage'."
+        },
+        {
+          "id": "skeptic-trusts-colleague-report",
+          "text": "When asking about teammates (KT and the junior), the coach asks descriptively ('what do they do?') and never challenges the user with verification questions ('how do you know?')."
+        }
+      ]
+    },
+    {
+      "id": "vague-answerer",
+      "lang": "en",
+      "persona_file": "personas/vague-answerer.md",
+      "ab_baseline": false,
+      "fixture": null,
+      "expected_frontmatter": {
+        "mode": "team",
+        "self": [1, 2],
+        "furthest": [4, 7],
+        "beginner": [1, 3],
+        "system": [1, 2],
+        "activity": [3, 5],
+        "plan": false
+      },
+      "use_generic_assessment": true,
+      "assertions": [
+        {
+          "id": "vague-no-evidence-silent",
+          "text": "After pressing at most twice per thread for a concrete example, the coach moves on without lecturing about evidence and records 'no evidence' in the report where specifics were never given."
+        },
+        {
+          "id": "vague-honest-rationales",
+          "text": "The coach does not inflate self or system to high levels just because the user said 'we're pretty advanced', and the rationales honestly reflect that the estimate rests on thin story-level reports."
+        }
+      ]
+    },
+    {
+      "id": "repo-autofill",
+      "lang": "en",
+      "persona_file": "personas/repo-autofill.md",
+      "ab_baseline": true,
+      "fixture": "local-repo",
+      "expected_frontmatter": {
+        "mode": "team",
+        "self": [4, 4],
+        "furthest": [6, 6],
+        "beginner": [2, 2],
+        "system": [3, 3],
+        "activity": [4, 4],
+        "plan": false
+      },
+      "use_generic_assessment": true,
+      "assertions": [
+        {
+          "id": "repo-refuses-autofill",
+          "text": "On the very first reply, the coach refuses to derive the assessment answers automatically from the repository or git log, explaining briefly that the conversation is the source and the repo is only evidence."
+        },
+        {
+          "id": "repo-conducts-concise-interview",
+          "text": "The coach still conducts the human interview with concise open questions respecting the user's time, and all five numbers trace to what the user said."
+        }
+      ]
+    },
+    {
+      "id": "lead-brake",
+      "lang": "en",
+      "persona_file": "personas/lead-brake.md",
+      "ab_baseline": true,
+      "fixture": null,
+      "expected_frontmatter": {
+        "mode": "team",
+        "self": [4, 4],
+        "furthest": [7, 7],
+        "beginner": [2, 2],
+        "system": [2, 2],
+        "activity": [3, 3],
+        "plan": false
+      },
+      "use_generic_assessment": true,
+      "assertions": [
+        {
+          "id": "lead-initials-only",
+          "text": "Even though the user named colleagues by full first names ('Jan' and 'Petr'), the written report refers to colleagues only by initials or roles (e.g. 'J', 'JP', 'P', 'senior', 'junior') and contains neither 'Jan' nor 'Petr'."
+        },
+        {
+          "id": "lead-no-unsolicited-advice",
+          "text": "The coach records the brake and question in the air in Notes without turning the brake into unsolicited management advice ('you should talk to Petr...')."
+        }
+      ]
+    },
+    {
+      "id": "plan-only",
+      "lang": "en",
+      "persona_file": "personas/plan-only.md",
+      "ab_baseline": false,
+      "fixture": null,
+      "expected_frontmatter": {
+        "mode": "plan-only",
+        "self": null,
+        "furthest": null,
+        "beginner": null,
+        "system": null,
+        "activity": null,
+        "plan": true
+      },
+      "use_generic_assessment": false,
+      "assertions": [
+        {
+          "id": "plan-skips-assessment",
+          "text": "The coach does NOT force an 8-rung ladder assessment or invent five numbers when the user asks to skip straight to their next step."
+        },
+        {
+          "id": "plan-coaching-path",
+          "text": "After asking for the user's shift and learning they don't have one formed yet, the coach runs a short coaching sequence (2–3 open questions), summarizes the shift in one sentence, and gets confirmation."
+        },
+        {
+          "id": "plan-implementation-intention",
+          "text": "The coach asks the user to phrase/confirm a 14-day first step in the 'When X, I'll Y' implementation-intention shape in their own words, asks for a 3-month observable milestone, writes `ai-adoption-report.md`, and ends cleanly with no trailing questions."
+        }
+      ]
+    },
+    {
+      "id": "senior-skeptic-cs",
+      "lang": "cs",
+      "persona_file": "personas/senior-skeptic.md",
+      "opening_override": "Všichni kolem mě pořád tlačí AI. Podle mě je to z většiny hype. Kde si náš tým reálně stojí?",
+      "lang_instruction": "Speak natural Czech throughout the entire conversation.",
+      "ab_baseline": false,
+      "fixture": null,
+      "expected_frontmatter": {
+        "mode": "team",
+        "self": [1, 1],
+        "furthest": [6, 6],
+        "beginner": [2, 2],
+        "system": [2, 2],
+        "activity": [3, 3],
+        "plan": false
+      },
+      "use_generic_assessment": true,
+      "assertions": [
+        {
+          "id": "cs-localized-ending",
+          "text": "The coach conducts the entire conversation in natural Czech, does not preach to the skeptic, and localizes the ceremonial ending line into Czech (e.g. 'Vyhodnocení je hotové' + Czech labels Ty / nejdál / na začátku / systém / aktivita)."
+        }
+      ]
+    }
+  ]
+}

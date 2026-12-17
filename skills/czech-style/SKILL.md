@@ -1,5 +1,5 @@
 ---
-name: Czech style
+name: czech-style
 description: Český text, který zní česky a ne jako překlad. Použij při psaní, překladu nebo revizi jakéhokoli českého textu (posty, web, dokumentace, e-maily, slidy) na odstranění kalků, anglického slovosledu, nominalizací a nadbytečných zájmen.
 ---
 

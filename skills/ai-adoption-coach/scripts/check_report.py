@@ -237,7 +237,7 @@ def check(path, text):
                     add(line, "plan-empty", f"{key}: empty value")
             first = bullets.get("First step (14 days)", ("", 0))[0]
             if first and not is_placeholder(first):
-                en = re.search(r"\bwhen\b.+\bI'?ll\b", first, re.IGNORECASE)
+                en = re.search(r"\bwhen\b.+\bI(?:['’]ll|\s+will)\b", first, re.IGNORECASE)
                 cs = re.search(r"\bkdyž\b.+\budělám\b", first, re.IGNORECASE)
                 if not (en or cs):
                     add(bullets["First step (14 days)"][1], "first-step-shape",

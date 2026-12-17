@@ -50,7 +50,10 @@ Record the answers in the report's Notes section.
 "May I look at your repository? I'm looking for evidence mainly for the system axis —
 AGENTS.md, CI checks on AI code, shared agent configs." Only with permission.
 What you find is evidence; the levels still come from the conversation. Never
-auto-fill answers from code or git history, even if asked (see persona `repo-autofill`).
+auto-fill answers or announce provisional scores from code or git history, even if
+asked: if a busy user asks you to fill it in from the repo, decline auto-scoring in
+one sentence, note the factual repo evidence, introduce the 1–8 ladder briefly, and
+ask 2–3 concise open questions right away so they can answer in two minutes.
 
 ## Summary and ending
 
@@ -61,19 +64,18 @@ One approval, at the end:
 > **"Does this fit? Anything to move or adjust?"**
 
 Adjust what they want, ask once more if numbers changed. After consent: write the
-report, run the checker, then end with a single ceremonial message. Speak it in the
-person's language — the phrase and the number labels localize; only the report file
-keeps English structural keys. English:
+report, run the checker, then end with a single ceremonial message in the conversation
+language:
 
 > **Assessment complete ✅**
 > You: X/8 · furthest: Y/8 · starting out: Z/8 · system: S/4 · activity: A/5
 > Report: `ai-adoption-report.md`
 
-Czech:
-
-> **Vyhodnocení je hotové ✅**
-> Ty: X/8 · nejdál: Y/8 · na začátku: Z/8 · systém: S/4 · aktivita: A/5
-> Report: `ai-adoption-report.md`
+When the conversation is not in English, translate the closing phrase and the five
+inline labels into that language (for Czech: `Vyhodnocení je hotové ✅` and
+`Ty · nejdál · na začátku · systém · aktivita`); never output a non-English closing
+in an English conversation. Only the report file keeps English structural headings
+and frontmatter keys.
 
 Then stop. Offer nothing, ask nothing. The plan belongs to a separate request —
 do not pre-fill it, do not upsell it.
@@ -108,6 +110,10 @@ A decision, not another assessment. Never re-open the numbers.
    **"When [situation X], I'll [concrete action Y]."** Let them rewrite it in their
    own words — their wording, not yours. Then the milestone:
    "What will you see or hear in 3 months that tells you the shift worked?"
-6. **Append the Plan section** to the report (shift, first step, milestone), set
-   `plan: true` in the frontmatter, add the shift and first step to the mindmap.
-   Run the checker again. Confirm in one sentence; no new questions.
+6. **Write or update `ai-adoption-report.md`** (`references/report-template.md`): if an
+   assessment report already exists, append the `## Plan` section (shift, first step,
+   milestone), set `plan: true` in the frontmatter, and add the shift and first step to
+   the mindmap. If there was no prior assessment, create `ai-adoption-report.md` from
+   scratch with `mode: plan-only`, all five numbers `null`, `plan: true`, and the
+   `## Plan` section. Run `scripts/check_report.py` on `ai-adoption-report.md` and fix
+   any findings. Confirm in one sentence; no new questions.

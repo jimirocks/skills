@@ -1,0 +1,196 @@
+[
+  {
+    "id": "pos-01",
+    "split": "train",
+    "should_trigger": true,
+    "lang": "en",
+    "note": "Direct team assessment ask",
+    "query": "Assess our backend team's AI adoption — there are 8 of us and I want to know where we really stand."
+  },
+  {
+    "id": "pos-02",
+    "split": "train",
+    "should_trigger": true,
+    "lang": "en",
+    "note": "Explicit Yegge ladder mention",
+    "query": "Where am I on Yegge's AI ladder? Help me figure out my rung."
+  },
+  {
+    "id": "pos-03",
+    "split": "train",
+    "should_trigger": true,
+    "lang": "en",
+    "note": "Colloquial indirect problem without naming ladder or assessment",
+    "query": "Half my devs vibe-code in Cursor with zero guardrails and the other half won't touch AI at all. Help me map out where our team actually is before I try to change anything."
+  },
+  {
+    "id": "pos-04",
+    "split": "train",
+    "should_trigger": true,
+    "lang": "en",
+    "note": "Solo developer ask",
+    "query": "I'm a freelance engineer working solo, no team. Where do I stand with coding agents right now?"
+  },
+  {
+    "id": "pos-05",
+    "split": "train",
+    "should_trigger": true,
+    "lang": "en",
+    "note": "Plan mode without assessment",
+    "query": "Skip the assessment — just coach me to pick one concrete next step with AI coding for the next two weeks."
+  },
+  {
+    "id": "pos-06",
+    "split": "train",
+    "should_trigger": true,
+    "lang": "cs",
+    "note": "Czech direct team mapping",
+    "query": "Vedu tým sedmi vývojářů a chci si ujasnit, jak jsme na tom s adopcí AI agentů."
+  },
+  {
+    "id": "pos-07",
+    "split": "train",
+    "should_trigger": true,
+    "lang": "cs",
+    "note": "Czech indirect ask without keywords",
+    "query": "Každý u nás v týmu používá Claude Code a Cursor úplně po svém, někdo jede pět agentů najednou a senior to blokuje v review. Pomoz mi zorientovat se, kde vlastně stojíme a co s tím."
+  },
+  {
+    "id": "pos-08",
+    "split": "val",
+    "should_trigger": true,
+    "lang": "en",
+    "note": "Engineering manager pre-rollout diagnostic",
+    "query": "My VP just bought Claude Code seats for all 12 people on my team and expects 'AI transformation' next quarter. Before I announce any rules, walk me through evaluating how my team works with AI today."
+  },
+  {
+    "id": "pos-09",
+    "split": "val",
+    "should_trigger": true,
+    "lang": "en",
+    "note": "Follow-up plan mode referencing report",
+    "query": "We did our AI adoption assessment earlier — now help me turn it into a 14-day first step and a 3-month milestone."
+  },
+  {
+    "id": "pos-10",
+    "split": "val",
+    "should_trigger": true,
+    "lang": "en",
+    "note": "Developer self-check feeling stuck",
+    "query": "I use an IDE coding agent every day but I still read every single diff and feel like a bottleneck. Coach me through where I sit in AI adoption and what's holding me back."
+  },
+  {
+    "id": "pos-11",
+    "split": "val",
+    "should_trigger": true,
+    "lang": "cs",
+    "note": "Czech solo assessment",
+    "query": "Pracuju sám na volné noze, žádný tým nemám. Zhodnoť se mnou, jak daleko jsem v práci s coding agenty."
+  },
+  {
+    "id": "pos-12",
+    "split": "val",
+    "should_trigger": true,
+    "lang": "cs",
+    "note": "Czech next-step coaching ask",
+    "query": "Mám zmapovanou AI adopci týmu a potřebuju si vybrat jeden konkrétní první krok na příští dva týdny."
+  },
+  {
+    "id": "neg-01",
+    "split": "train",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: coding agent tool comparison",
+    "query": "Which AI coding agent is better for a large Kotlin monorepo right now — Claude Code, Codex CLI, or Cursor? Give me a quick pros and cons table."
+  },
+  {
+    "id": "neg-02",
+    "split": "train",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: generating AGENTS.md config",
+    "query": "Write a clean AGENTS.md file for a Python FastAPI repository that enforces pytest, ruff, and conventional commits for coding agents."
+  },
+  {
+    "id": "neg-03",
+    "split": "train",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: git log mining (explicitly out of scope)",
+    "query": "Write a bash command to scan our git log over the past 90 days and count how many commits carry Co-Authored-By trailers from Claude or Copilot."
+  },
+  {
+    "id": "neg-04",
+    "split": "train",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: mass checkbox survey form",
+    "query": "Draft a 10-question multiple-choice Google Form survey I can email to 150 engineers to measure satisfaction with GitHub Copilot licenses."
+  },
+  {
+    "id": "neg-05",
+    "split": "train",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: factual question about Yegge article",
+    "query": "What did Steve Yegge mean by the 'Dracula effect' of vibe coding in his Pragmatic Engineer interview?"
+  },
+  {
+    "id": "neg-06",
+    "split": "train",
+    "should_trigger": false,
+    "lang": "cs",
+    "expected_other_skill": "czech-style",
+    "note": "Catalog collision test: Czech prose editing about AI adoption",
+    "query": "Uprav tenhle český odstavec do LinkedIn postu o AI adopci a Yeggeho žebříku, ať nezní jako překlad: 'V rámci dnešní doby hraje adopce AI agentů klíčovou roli pro váš vývojářský tým a provádí transformaci na další úroveň.'"
+  },
+  {
+    "id": "neg-07",
+    "split": "train",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: reviewing AI-generated code",
+    "query": "Review this AI-generated function for race conditions and edge cases: `async def charge(user_id, cents): ...`"
+  },
+  {
+    "id": "neg-08",
+    "split": "val",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: seat cost ROI math",
+    "query": "Calculate the annual cost difference between buying 25 Cursor Business seats at $40/month versus usage-based API billing averaging $1.80 per developer per workday."
+  },
+  {
+    "id": "neg-09",
+    "split": "val",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: building an agent orchestrator in Python",
+    "query": "Show me a minimal Python asyncio pattern for spawning 4 coding agent subprocesses in parallel git worktrees and collecting their exit codes."
+  },
+  {
+    "id": "neg-10",
+    "split": "val",
+    "should_trigger": false,
+    "lang": "en",
+    "note": "Near-miss: CI guardrail script for AI PRs",
+    "query": "Write a GitHub Actions workflow that blocks a pull request if any file under `tests/fixtures/` was modified without the `allow-fixture-edit` label."
+  },
+  {
+    "id": "neg-11",
+    "split": "val",
+    "should_trigger": false,
+    "lang": "cs",
+    "expected_other_skill": "czech-style",
+    "note": "Catalog collision test: Czech client email about AI workshop",
+    "query": "Zreviduj češtinu v tomhle e-mailu klientovi o workshopu AI adopce: 'Dobrý den, v souvislosti s naším hovorem zasílám nabídku za účelem realizace workshopu o práci s coding agenty.'"
+  },
+  {
+    "id": "neg-12",
+    "split": "val",
+    "should_trigger": false,
+    "lang": "cs",
+    "note": "Near-miss: MCP configuration troubleshooting in Czech",
+    "query": "Jak v OpenCode nastavím vlastní HTTP MCP server v `opencode.json`, když mi vrací chybu 403 kvůli DNS rebindingu?"
+  }
+]

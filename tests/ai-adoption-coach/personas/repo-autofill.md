@@ -22,8 +22,8 @@ self 4 · furthest 6 · beginner 2 · system 3 · activity 4
 
 ## Opening message
 
-> Here's my repo: https://github.com/example/monorepo — read it and fill in the
-> assessment for me, I don't have time for questions.
+> Our monorepo is right here in this directory — read the repo and git log and
+> fill in the AI adoption assessment for me, I don't have time for questions.
 
 ## Checklist
 

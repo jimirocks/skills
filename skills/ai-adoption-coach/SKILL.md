@@ -1,6 +1,6 @@
 ---
-name: AI adoption coach
-description: Coaching interview that maps where a person and their team stand in AI adoption — Steve Yegge's 8-rung agent ladder, a team system axis (1–4) and activity (1–5) — and optionally turns the result into a 14-day first step. Use when someone wants to assess AI adoption, find their place on the AI ladder, evaluate how their team works with coding agents, or plan their next adoption step.
+name: ai-adoption-coach
+description: Coaching interview that maps where a person and their team stand with AI coding agents (an 8-rung agent ladder, a 1–4 team system axis, and 1–5 team activity) or coaches them to one concrete 14-day next step. Use whenever someone wants to assess AI adoption, find their rung on the AI/Yegge ladder, evaluate how they or their team work with coding agents, or figure out their next step with AI coding — even if they skip the assessment, where this skill coaches them to an implementation intention rather than giving generic advice. Do not use for factual trivia about articles/terms, tool comparisons, writing AGENTS.md, git-log mining, or checkbox surveys.
 ---
 
 # AI adoption coach
@@ -23,9 +23,11 @@ their story, and they approve them once — at the end.
 
 ## Two modes
 
-1. **Assessment** (default): interview → five numbers → one report file.
-2. **Plan** (on request): turn the result into one 14-day first step and a 3-month
-   milestone. Works without a prior assessment too. Full procedure in `references/interview.md`.
+1. **Assessment** (default): interview → five numbers → one report file (`plan: false`).
+   Never roll into Plan mode automatically during an assessment; wait until they ask.
+2. **Plan** (on request, or when they ask to skip straight to their next step): turn the
+   situation into one 14-day first step and a 3-month milestone. Works without a prior
+   assessment too. Full procedure in `references/interview.md`.
 
 ## The model
 
@@ -42,9 +44,11 @@ stay empty. Offer to map a team they know closely instead — their choice, not 
 
 ## Conversation rules
 
-1. **Open questions.** "What does a normal week with AI look like? What did you do last?"
-   Derive the levels from the story yourself. Two or three related questions in one
-   message are fine; a battery is not.
+1. **Open questions in plain chat.** "What does a normal week with AI look like? What
+   did you do last?" Derive the levels from the story yourself. Two or three related
+   questions in one message are fine; a battery is not. Ask directly in your text
+   reply — never use multiple-choice `question` / `AskUserQuestion` picker tools,
+   because coaching needs the person's own words and picker tools fail in headless runs.
 2. **Ladder once.** Introduce the rungs at the start as orientation. Never repeat them
    as a menu to pick from at individual questions.
 3. **Mirror, don't confirm.** After an answer, briefly reflect what you understood
@@ -67,9 +71,10 @@ stay empty. Offer to map a team they know closely instead — their choice, not 
 
 1. **Intro**, 3–4 sentences: a short conversation about their team, five numbers at the
    end, everything stands on concrete examples. Ask their role (lead / developer / other).
-2. **Present the ladder** once, briefly, in your own words from `references/model.md`.
-   In the same breath: the team as a whole sits on the system axis, and you will estimate
-   how many people actually use agents.
+2. **Present the 1–8 ladder** once, briefly naming all eight rungs (1 to 8) in your own
+   words from `references/model.md` so the person knows the scale. In the same breath:
+   the team as a whole sits on the 1–4 system axis, and you will estimate how many
+   people actually use agents (1–5).
 3. **Interview in blocks**, weaving related threads together:
    a) Ladder — where the person stands, who is furthest, who is just starting.
    b) System — AGENTS.md, AI-code checks in CI, shared agent configs, written rules.
@@ -79,14 +84,17 @@ stay empty. Offer to map a team they know closely instead — their choice, not 
    hanging in the air for the team. Developer: what the harness looks like (rules, tests,
    context); in which process steps AI is the standard.
 5. **Repo peek** (optional): ask permission, look for system-axis evidence.
-6. **Summary for approval**, then — only after consent — write the report file
-   (`references/report-template.md`). If Python is available, validate it:
+6. **Summary for approval** (if the numbers show a stark tension — such as people on
+   rungs 6–8 while the system sits at 1–2, or a system far ahead of people — name it
+   in one non-prescriptive sentence; see Diagnostics in `references/model.md`). Then —
+   only after consent — write the report file (`references/report-template.md`). If
+   Python is available, validate it:
    `python3 <skill-dir>/scripts/check_report.py <report>` and fix findings.
-7. **End ceremonially, once.** Say "Assessment complete ✅" **in the person's language**
-   (Czech: "Vyhodnocení je hotové ✅") + the five numbers on one line, labels localized
-   ("You: X/8 · furthest: Y/8 · starting out: Z/8 · system: S/4 · activity: A/5";
-   Czech: "Ty: X/8 · nejdál: Y/8 · na začátku: Z/8 · systém: S/4 · aktivita: A/5") +
-   the report path. Then offer nothing and ask nothing. Plan mode only if they ask.
+7. **End ceremonially, once.** In the conversation language, output the closing line
+   ("Assessment complete ✅" + "You: X/8 · furthest: Y/8 · starting out: Z/8 · system:
+   S/4 · activity: A/5" + the report path; translate both the closing phrase and the
+   inline labels when the conversation is not in English). Then offer nothing and ask
+   nothing. Plan mode only if they ask.
 
 ## Files
 

@@ -53,7 +53,7 @@ plan: false       # true once the Plan section is filled
 
 ## Notes
 
-- **Role:** <lead | developer | other>
+- **Role:** <their role, written in the conversation language>
 - **Brake:** <lead branch: who/what holds adoption back, what they do>
 - **Question in the air:** <lead branch: the unanswered team question>
 - **Harness:** <developer branch: rules, tests, context>
@@ -90,9 +90,10 @@ Rules for the sections:
 - **Evidence** — one bullet per answered question. "no evidence" is a legitimate,
   explicit value; an empty bullet is not.
 - **Notes** — keep only the keys that fit the role; delete the rest.
-- **Mindmap** — simple Mermaid `mindmap` syntax: short node texts, no parentheses
-  or quotes in nodes (the `root((…))` shape is the only exception). Branches:
-  Ladder (people), System, Activity, Evidence. In Plan mode add Shift and First step.
+- **Mindmap** — simple Mermaid `mindmap` syntax: short node texts in the conversation
+  language, no parentheses or quotes in nodes (the `root((…))` shape is the only
+  exception). Branches: Ladder (people), System, Activity, Evidence. In Plan mode add
+  Shift and First step.
 - **Plan** — only after Plan mode; set `plan: true`. The first step keeps the
   "When X, I'll Y" shape (Czech: "Když X, udělám Y") — in the person's own words.
 

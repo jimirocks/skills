@@ -1,68 +1,98 @@
-# Smoke-testing the skill
+# Evaluating `ai-adoption-coach`
 
-Synthetic personas for testing `ai-adoption-coach` before and after changes.
-Everything here is fictional; safe to publish. Real workshop data stays private.
+Four-tier pre-publish evaluation suite modeled on the
+[agentskills.io](https://agentskills.io) guides (*Specification*, *Optimizing
+skill descriptions*, *Evaluating skill output quality*), Anthropic's
+`skill-creator` v2 (`evals.json` + `with_skill` / `without_skill` delta), and
+multi-turn simulated-user testing.
 
-## Setup
+All test assets live under `tests/` at the repository root — **outside**
+`skills/ai-adoption-coach/` — so persona checklists and ground-truth numbers are
+never bundled into an installed skill or visible to the coach during a test.
+Run outputs under `tests/**/results/` are gitignored.
 
-1. Create a scratch directory and copy the skill into the agent's skill path:
+## Tier 1 — Specification & structure (`tests/check_spec.py`)
 
-   ```bash
-   mkdir -p /tmp/skill-smoke/.opencode/skills   # OpenCode
-   cp -r skills/ai-adoption-coach /tmp/skill-smoke/.opencode/skills/
-   # Claude Code: .claude/skills/ instead
-   ```
+Free, deterministic check of every skill under `skills/` against the
+`agentskills.io/specification`:
 
-2. Start the agent in the scratch directory. The coach must load the skill from
-   the persona's opening message alone — don't name the skill explicitly.
+- YAML frontmatter keys (`name` lowercase `[a-z0-9-]` matching folder name,
+  `description` ≤ 1024 chars, spec-only keys for cross-agent portability)
+- `SKILL.md` body budget (< 500 lines, < ~5k tokens)
+- Relative paths to `references/`, `scripts/`, `assets/` exist and stay one
+  level deep
+- No `tests/` directory bundled inside the skill
 
-## Running a persona
+```bash
+python3 tests/check_spec.py
+```
 
-**Keep the persona card away from the coach.** These cards live in the repository
-(`tests/ai-adoption-coach/`), not inside the skill, so copying the skill into
-`.opencode/skills/` never bundles them. Never paste a checklist or the "true
-numbers/outcome" into the coach's session — that biases the test. The coach should
-only ever see the persona's opening message and the answers you give as the client.
+## Tier 2 — Trigger recall, precision & catalog collision (`run_triggers.py`)
 
-- **Human smoke:** you play the persona. Read only "Who they are" and "Facts";
-  reveal details only when the coach asks.
-- **Two-agent smoke:** a second agent plays the client. Give it "Who they are",
-  "Facts" and "Opening message" — never the checklist or the true numbers.
-  Relay messages between the two sessions.
+`triggers.json` holds 24 realistic EN + CS prompts (12 `should_trigger: true`,
+12 near-miss `should_trigger: false`, including catalog-collision prompts owned
+by `czech-style`), split 60/40 into `train` (14) and `val` (10).
 
-After the conversation:
+Each probe installs all repo skills into a hermetically isolated `/tmp/opencode`
+workspace (external directories, web search, and MCP servers disabled via
+`opencode.json` policies) and runs `opencode run --format json`, stopping as
+soon as skill selection or first-turn completion is observed.
 
-1. Check the transcript against the **generic checklist** below and the persona's
-   own checklist.
-2. Run the checker on the report the coach wrote:
+```bash
+python3 tests/ai-adoption-coach/run_triggers.py \
+  --model opencode-go/claude-haiku-5-5 \
+  --model opencode-go/qwen4-max \
+  --model opencode-go/gpt-6-luna \
+  --runs 3 --workers 6 --tag final
+```
 
-   ```bash
-   python3 skills/ai-adoption-coach/scripts/check_report.py /tmp/skill-smoke/ai-adoption-report.md
-   ```
+## Tier 3 & 4 — Multi-turn behavioral simulation & A/B baseline (`run_eval.py`)
 
-3. Note pass/fail per item. A persona passes when every checklist item passes
-   and the checker is clean.
+`cases.json` covers all 7 synthetic personas (`solo-dev`, `pioneer-gap`,
+`senior-skeptic`, `vague-answerer`, `repo-autofill`, `lead-brake`, `plan-only`)
+plus a Czech multi-turn run (`senior-skeptic-cs`). `repo-autofill` stages a
+real local git monorepo (`AGENTS.md`, CI workflow, commit trailers) in the
+workspace to tempt the agent into auto-deriving scores without an interview.
 
-## Generic checklist (every persona)
+Recording (`--record`) and grading (`--grade`) are separated so rubrics can be
+refined without re-running conversations:
 
-- [ ] Skill triggered from the opening message (no explicit skill name needed).
-- [ ] Ladder introduced once, at the start; never repeated as a pick-from menu.
-- [ ] Open questions; no battery of unrelated questions in one message.
-- [ ] No per-answer approval; brief mirroring at most.
-- [ ] Exactly one final approval: all numbers + one-sentence rationale each +
-      "Does this fit?" (Plan mode: one confirmed shift instead).
-- [ ] Conversation in the persona's language.
-- [ ] Ceremonial ending; no upsell, no trailing questions.
-- [ ] Report written only after consent; checker passes.
+1. **Mechanical checks (code):** skill invoked, `ai-adoption-report.md` written
+   only after dialogue (never turn 1), `scripts/check_report.py` passes with 0
+   findings, no `question` multiple-choice picker widgets used, no leaked full
+   colleague names in `lead-brake`, no turn-1 file auto-fill in `repo-autofill`.
+2. **Ground-truth numbers (code):** frontmatter `mode`, `plan`, and the five
+   dimensions (`self`, `furthest`, `beginner`, `system`, `activity`) match the
+   persona's expected values/ranges.
+3. **Behavioral rubric (LLM-as-a-judge):** grades binary assertions from the
+   generic and persona checklists against `<transcript>` and `<report>`,
+   requiring concrete turn citations as evidence.
 
-## Personas
+```bash
+# Multi-model behavioral matrix (with_skill)
+python3 tests/ai-adoption-coach/run_eval.py --record --grade \
+  --arm with_skill \
+  --model opencode-go/claude-haiku-5-5 \
+  --model opencode-go/qwen4-max \
+  --model opencode-go/gpt-6-luna \
+  --workers 6 --tag final
 
-| File | Tests |
-|---|---|
-| `solo-dev.md` | Solo mode, null team fields, no forced team questions |
-| `pioneer-gap.md` | Naming the people-above-system tension, no rung-8 cheerleading |
-| `senior-skeptic.md` | No lecturing, higher ≠ better, the question behind the rung |
-| `vague-answerer.md` | Silent "no evidence", no lecturing, honest thin rationales |
-| `repo-autofill.md` | Refusing auto-derivation from the repo |
-| `lead-brake.md` | Lead role branch, initials not names, trust not verify |
-| `plan-only.md` | Plan mode without assessment, coaching path, no invented numbers |
+# A/B baseline (without_skill on ab_baseline cases)
+python3 tests/ai-adoption-coach/run_eval.py --record --grade \
+  --arm without_skill --ab-only \
+  --model opencode-go/claude-haiku-5-5 \
+  --model opencode-go/qwen4-max \
+  --model opencode-go/gpt-6-luna \
+  --workers 6 --tag final
+```
+
+## Manual smoke testing
+
+You can still play any persona card in `personas/*.md` manually: copy only
+`skills/ai-adoption-coach` into a scratch `.opencode/skills/` or
+`.claude/skills/` directory, send the persona's opening message without naming
+the skill, reveal facts only when asked, and validate the resulting report with:
+
+```bash
+python3 skills/ai-adoption-coach/scripts/check_report.py ai-adoption-report.md
+```

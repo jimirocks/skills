@@ -63,7 +63,11 @@ The team as a whole. Not a rung: a junior cannot climb "team rungs" alone.
 | 4 | Factory | Agentic platform as the default; impact is measured and tuned. |
 
 Evidence to look for (with permission): AGENTS.md / CLAUDE.md, CI checks on AI code,
-shared agent configs and skills, review conventions, onboarding for the tools.
+shared agent configs and skills, review conventions, onboarding for the tools. When
+inspecting a repository, ignore the user's local untracked `.opencode/` or `.claude/`
+session folder and look at tracked project files (`git ls-files`) — but remember the
+human's account remains the primary source; repo inspection supplements what they tell
+you and never overrides shared setups or CI jobs they confirm exist.
 
 ## Activity (1–5) — how far adoption reaches
 
